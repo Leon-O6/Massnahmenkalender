@@ -15,6 +15,19 @@ Vorlagen als Base64) steckt in einer einzigen `index.html` (~1,3 MB), `main.js` 
 der dünne Electron-Wrapper drumherum. Ein GitHub-Actions-Workflow baut daraus bei jedem
 Push auf `main` automatisch eine Windows-.exe.
 
+## Bereits umgesetzt (08.08.2026)
+
+Auf Wunsch umgebaut, damit sich die App nicht mehr "wie eine Webseite" anfühlt:
+
+- **Komplett offline lauffähig:** JSZip liegt lokal im Repo (`vendor/jszip.min.js`)
+  statt von einem CDN geladen zu werden; strikte Content-Security-Policy ergänzt.
+- **Native Dialoge statt Browser-Popups:** Die bisherigen `alert()`/`confirm()`/
+  `prompt()`-Aufrufe (Browser-Stil) wurden durch echte Windows-Dialogfenster ersetzt
+  (`preload.js` + `main.js`, über Electrons `dialog`-API bzw. `electron-prompt` für
+  die Texteingabe). Fällt außerhalb von Electron automatisch auf die Browser-Dialoge
+  zurück.
+- `package-lock.json` ergänzt, CI nutzt jetzt `npm ci`, `.gitignore` ergänzt.
+
 ## Gefundene Probleme / Bugs
 
 - [ ] **`numMonths` beim Laden einer JSON-Datei nicht validiert** (`index.html`,
@@ -22,12 +35,10 @@ Push auf `main` automatisch eine Windows-.exe.
   begrenzt, beim Laden einer gespeicherten Datei (`data.numMonths||12`) nicht. Eine
   manipulierte oder fehlerhafte JSON-Datei mit z. B. `numMonths: 9999` könnte die
   Kalender-Darstellung sehr langsam machen oder zum Hängen bringen.
-- [ ] **App hängt für den Export von JSZip an einem CDN** (`index.html` Zeile 218:
-  `<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">`).
-  Das ist eine Desktop-App, die auch offline laufen soll – ohne Internetverbindung
-  (oder wenn cdnjs.cloudflare.com blockiert/down ist) funktionieren Excel-, Kalendarium-
-  und Klassenbuch-Export nicht. Besser: `jszip.min.js` lokal ins Repo legen und ohne
-  externe URL einbinden.
+- [x] ~~App hängt für den Export von JSZip an einem CDN~~ – **erledigt:** `jszip.min.js`
+  liegt jetzt lokal unter `vendor/` und wird ohne externe URL eingebunden. Zusätzlich
+  eine Content-Security-Policy ergänzt (`default-src 'none'`), die jegliches Nachladen
+  von externen Ressourcen verhindert. Die App läuft damit komplett offline.
 - [ ] **Kein globales Error-Handling.** Es gibt kein `window.onerror` /
   `unhandledrejection`-Handling; nur an einzelnen Stellen `try/catch` (5× im ganzen
   Code) und `alert(...)` (13×). Bei einem unerwarteten Fehler (z. B. beim Laden einer
@@ -36,12 +47,9 @@ Push auf `main` automatisch eine Windows-.exe.
 
 ## Repo-Hygiene
 
-- [ ] **Kein `.gitignore`.** Wenn lokal `npm install` ausgeführt wird, landet
-  `node_modules/` sonst leicht versehentlich im nächsten Commit. Sollte mindestens
-  `node_modules/`, `dist/`, `.DS_Store` ausschließen.
-- [ ] **Keine `package-lock.json`.** Der CI-Workflow macht `npm install` (nicht
-  `npm ci`), d. h. die Build-Abhängigkeiten (Electron, electron-builder) sind nicht
-  auf exakte Versionen gepinnt – Builds sind dadurch nicht zu 100 % reproduzierbar.
+- [x] ~~Kein `.gitignore`~~ – **erledigt:** `.gitignore` ergänzt (`node_modules/`, `dist/`, `.DS_Store`).
+- [x] ~~Keine `package-lock.json`~~ – **erledigt:** `package-lock.json` committet, CI-Workflow
+  nutzt jetzt `npm ci` statt `npm install`.
 - [ ] **Keine Lizenzangabe** (weder `LICENSE`-Datei noch `license`-Feld in
   `package.json`). Falls die App/der Quellcode weitergegeben werden soll, wäre eine
   Lizenz sinnvoll (oder bewusst "private" markieren).
