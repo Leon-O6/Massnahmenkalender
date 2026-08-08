@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none';">
 <title>Maßnahmenkalender Planer</title>
 <style>
   :root{
@@ -215,7 +216,7 @@
 </div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
 <script>
 var KB_ASSETS = {
   "contentTypes": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0iZm50ZGF0YSIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3gtZm9udGRhdGEiLz48RGVmYXVsdCBFeHRlbnNpb249ImpwZWciIENvbnRlbnRUeXBlPSJpbWFnZS9qcGVnIi8+PERlZmF1bHQgRXh0ZW5zaW9uPSJwbmciIENvbnRlbnRUeXBlPSJpbWFnZS9wbmciLz48RGVmYXVsdCBFeHRlbnNpb249InJlbHMiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5yZWxhdGlvbnNoaXBzK3htbCIvPjxEZWZhdWx0IEV4dGVuc2lvbj0ieG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24veG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvZG9jUHJvcHMvY29yZS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtcGFja2FnZS5jb3JlLXByb3BlcnRpZXMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvZG9jUHJvcHMvYXBwLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5leHRlbmRlZC1wcm9wZXJ0aWVzK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3dvcmQvZG9jdW1lbnQueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LndvcmRwcm9jZXNzaW5nbWwuZG9jdW1lbnQubWFpbit4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii93b3JkL3N0eWxlcy54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5zdHlsZXMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvd29yZC9oZWFkZXIxLnhtbCIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC53b3JkcHJvY2Vzc2luZ21sLmhlYWRlcit4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii93b3JkL251bWJlcmluZy54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5udW1iZXJpbmcreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvd29yZC9mb250VGFibGUueG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LndvcmRwcm9jZXNzaW5nbWwuZm9udFRhYmxlK3htbCIvPjxPdmVycmlkZSBQYXJ0TmFtZT0iL3dvcmQvZm9vdGVyMS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5mb290ZXIreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvd29yZC9zZXR0aW5ncy54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5zZXR0aW5ncyt4bWwiLz48T3ZlcnJpZGUgUGFydE5hbWU9Ii93b3JkL3RoZW1lL3RoZW1lMS54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQudGhlbWUreG1sIi8+CjwvVHlwZXM+",
@@ -247,6 +248,20 @@ var KB_ASSETS = {
 <script>
 (function(){
 "use strict";
+
+/* ---------------- native dialogs (fallback to browser dialogs outside Electron) ---------------- */
+function nAlert(msg, type){
+  if(window.nativeDialog) return window.nativeDialog.alert(msg, type||'info');
+  alert(msg); return Promise.resolve();
+}
+function nConfirm(msg){
+  if(window.nativeDialog) return window.nativeDialog.confirm(msg);
+  return Promise.resolve(confirm(msg));
+}
+function nPrompt(msg, defVal){
+  if(window.nativeDialog) return window.nativeDialog.prompt(msg, defVal);
+  return Promise.resolve(prompt(msg, defVal));
+}
 
 /* ---------------- date utilities ---------------- */
 function pad(n){return n<10?'0'+n:''+n;}
@@ -690,7 +705,7 @@ function saveJson(){
 }
 function loadJsonFile(file){
   var reader=new FileReader();
-  reader.onload=function(){
+  reader.onload=async function(){
     try{
       var data=JSON.parse(reader.result);
       state.name=data.name||'Maßnahme';
@@ -707,7 +722,7 @@ function loadJsonFile(file){
       document.getElementById('monthsInput').value=state.numMonths;
       clearHolCache();
       renderCatToolbar(); renderCalendar();
-    }catch(err){ alert('Fehler beim Laden der Datei: '+err.message); }
+    }catch(err){ await nAlert('Fehler beim Laden der Datei: '+err.message, 'error'); }
   };
   reader.readAsText(file);
 }
@@ -993,7 +1008,7 @@ async function exportExcel(){
     a.download=(state.name||'Kalendarium').replace(/[^\w\-]+/g,'_')+'.xlsx';
     document.body.appendChild(a); a.click(); a.remove();
   }catch(err){
-    alert('Fehler beim Excel-Export: '+err.message);
+    await nAlert('Fehler beim Excel-Export: '+err.message, 'error');
     console.error(err);
   }
 }
@@ -1297,7 +1312,7 @@ async function generateKalendariumWord(){
   try{
     var titleInput=document.getElementById('kalTitleInput');
     var title=titleInput.value.trim();
-    if(!title){ alert('Bitte den Titel der Maßnahme eingeben.'); titleInput.focus(); return; }
+    if(!title){ await nAlert('Bitte den Titel der Maßnahme eingeben.'); titleInput.focus(); return; }
     var companyLogoObj=await buildCompanyLogoComposite(kalLogoFiles);
 
     var CT='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
@@ -1335,18 +1350,18 @@ async function generateKalendariumWord(){
     document.body.appendChild(a); a.click(); a.remove();
     closeKalendariumModal();
   }catch(err){
-    alert('Fehler beim Word-Export: '+err.message);
+    await nAlert('Fehler beim Word-Export: '+err.message, 'error');
     console.error(err);
   }
 }
 
 /* ---------------- Änderungswunsch per E-Mail ---------------- */
-function sendFeedback(){
+async function sendFeedback(){
   var ta=document.getElementById('feedbackText');
   var txt=ta.value.trim();
-  if(!txt){ alert('Bitte zuerst einen Änderungswunsch eingeben.'); return; }
+  if(!txt){ await nAlert('Bitte zuerst einen Änderungswunsch eingeben.'); return; }
   if(txt.length>1500){
-    if(!confirm('Der Text ist recht lang. Manche E-Mail-Programme kürzen sehr lange vorausgefüllte Nachrichten ab.\n\nTrotzdem versuchen?')) return;
+    if(!await nConfirm('Der Text ist recht lang. Manche E-Mail-Programme kürzen sehr lange vorausgefüllte Nachrichten ab.\n\nTrotzdem versuchen?')) return;
   }
   var subject='Änderungswunsch Maßnahmenkalender-Planer – '+(state.name||'Maßnahme');
   var body=txt+'\n\n---\nMaßnahme: '+(state.name||'-')+'\nGesendet am: '+fmtDe(new Date());
@@ -1534,14 +1549,14 @@ function kbTriggerDownload(blob, filename){
 async function generateKlassenbuch(catId){
   try{
     var info=CAT_KB_MAP[catId];
-    if(!info){ alert('Unbekannte Kategorie.'); return; }
+    if(!info){ await nAlert('Unbekannte Kategorie.'); return; }
     var weeks=computeCategoryWeeks(catId);
-    if(weeks.length===0){ alert('Für diese Kategorie sind aktuell keine Tage im Kalender eingeplant.'); return; }
+    if(weeks.length===0){ await nAlert('Für diese Kategorie sind aktuell keine Tage im Kalender eingeplant.'); return; }
     var entries=weeks.map(function(w){ return { catId:catId, kw:w.kw, isoYear:w.isoYear, monday:w.monday }; });
     var blob=await buildKlassenbuchBlob(entries);
     kbTriggerDownload(blob, 'Klassenbuch_'+info.label+'_'+(state.name||'Massnahme').replace(/[^\w\-]+/g,'_')+'.docx');
   }catch(err){
-    alert('Fehler beim Klassenbuch-Export: '+err.message);
+    await nAlert('Fehler beim Klassenbuch-Export: '+err.message, 'error');
     console.error(err);
   }
 }
@@ -1557,7 +1572,7 @@ async function generateKlassenbuchGesamt(){
         entries.push({ catId:catId, kw:w.kw, isoYear:w.isoYear, monday:w.monday });
       });
     });
-    if(entries.length===0){ alert('Es sind aktuell keine Tage im Kalender eingeplant.'); return; }
+    if(entries.length===0){ await nAlert('Es sind aktuell keine Tage im Kalender eingeplant.'); return; }
     var catRank={ ftu:0, fpu:1, blp:2, mfz:3 };
     entries.sort(function(a,b){
       var d=a.monday-b.monday;
@@ -1567,7 +1582,7 @@ async function generateKlassenbuchGesamt(){
     var blob=await buildKlassenbuchBlob(entries);
     kbTriggerDownload(blob, 'Klassenbuch_Gesamt_'+(state.name||'Massnahme').replace(/[^\w\-]+/g,'_')+'.docx');
   }catch(err){
-    alert('Fehler beim Klassenbuch-Gesamt-Export: '+err.message);
+    await nAlert('Fehler beim Klassenbuch-Gesamt-Export: '+err.message, 'error');
     console.error(err);
   }
 }
@@ -1589,10 +1604,10 @@ function init(){
     var digits=this.value.replace(/[^0-9]/g,'').slice(0,6);
     this.value = digits.length>2 ? (digits.slice(0,2)+'/'+digits.slice(2)) : digits;
   });
-  document.getElementById('startInput').addEventListener('change', function(){
+  document.getElementById('startInput').addEventListener('change', async function(){
     if(!this.value){ this.value=fmtMonthYear(state.rangeStart); return; }
     var d=parseMonthYear(this.value);
-    if(!d){ alert('Bitte das Startdatum im Format MM/JJJJ eingeben, z. B. 08/2027.'); this.value=fmtMonthYear(state.rangeStart); return; }
+    if(!d){ await nAlert('Bitte das Startdatum im Format MM/JJJJ eingeben, z. B. 08/2027.'); this.value=fmtMonthYear(state.rangeStart); return; }
     state.rangeStart=d;
     renderCalendar();
   });
@@ -1603,8 +1618,8 @@ function init(){
   document.getElementById('blSelect').addEventListener('change', function(){
     state.bundesland=this.value; clearHolCache(); renderCalendar();
   });
-  document.getElementById('newBtn').addEventListener('click', function(){
-    if(confirm('Alle eingefärbten Tage dieser Maßnahme löschen?')){ state.dayData={}; selection=null; renderCalendar(); }
+  document.getElementById('newBtn').addEventListener('click', async function(){
+    if(await nConfirm('Alle eingefärbten Tage dieser Maßnahme löschen?')){ state.dayData={}; selection=null; renderCalendar(); }
   });
   document.getElementById('saveBtn').addEventListener('click', saveJson);
   document.getElementById('loadBtn').addEventListener('click', function(){ document.getElementById('fileInput').click(); });
@@ -1650,13 +1665,13 @@ function init(){
     if(!isPainting || moveMode) return;
     applyPaint(row.dataset.iso);
   });
-  calendar.addEventListener('dblclick', function(e){
+  calendar.addEventListener('dblclick', async function(e){
     var row=e.target.closest('.day-row'); if(!row) return;
     var isoStr=row.dataset.iso;
     var cur=state.dayData[isoStr];
     if(!cur) return;
     var cat=catById(cur.cat);
-    var val=prompt('UE für '+fmtDe(parseIso(isoStr))+' (leer = Standard '+(cat?cat.ue:0)+'):', cur.ueOverride!=null?cur.ueOverride:'');
+    var val=await nPrompt('UE für '+fmtDe(parseIso(isoStr))+' (leer = Standard '+(cat?cat.ue:0)+'):', cur.ueOverride!=null?cur.ueOverride:'');
     if(val===null) return;
     if(val.trim()===''){ delete cur.ueOverride; }
     else{ var num=parseFloat(val.replace(',','.')); if(!isNaN(num)) cur.ueOverride=num; }
@@ -1675,13 +1690,13 @@ function init(){
   });
 
   document.getElementById('catCancelBtn').addEventListener('click', closeCategoryModal);
-  document.getElementById('catSaveBtn').addEventListener('click', function(){
+  document.getElementById('catSaveBtn').addEventListener('click', async function(){
     var id=document.getElementById('catEditingId').value;
     var name=document.getElementById('catName').value.trim();
     var color=document.getElementById('catColor').value.replace('#','').toUpperCase();
     var ue=parseFloat(document.getElementById('catUe').value.replace(',','.'));
     var soll=parseInt(document.getElementById('catSoll').value,10);
-    if(!name){ alert('Bitte einen Namen angeben.'); return; }
+    if(!name){ await nAlert('Bitte einen Namen angeben.'); return; }
     if(isNaN(ue) || ue<0) ue=0;
     if(isNaN(soll) || soll<0) soll=0;
     if(id){
@@ -1693,12 +1708,12 @@ function init(){
     closeCategoryModal();
     renderCatToolbar(); renderCalendar();
   });
-  document.getElementById('catDeleteBtn').addEventListener('click', function(){
+  document.getElementById('catDeleteBtn').addEventListener('click', async function(){
     var id=document.getElementById('catEditingId').value;
     if(!id) return;
-    if(state.categories.length<=1){ alert('Es muss mindestens eine Kategorie geben.'); return; }
+    if(state.categories.length<=1){ await nAlert('Es muss mindestens eine Kategorie geben.'); return; }
     var used=Object.keys(state.dayData).filter(function(k){ return state.dayData[k].cat===id; });
-    if(used.length>0 && !confirm(used.length+' Tage nutzen diese Kategorie. Diese Tage werden geleert. Fortfahren?')) return;
+    if(used.length>0 && !await nConfirm(used.length+' Tage nutzen diese Kategorie. Diese Tage werden geleert. Fortfahren?')) return;
     used.forEach(function(k){ delete state.dayData[k]; });
     state.categories=state.categories.filter(function(c){ return c.id!==id; });
     if(activeCat===id) activeCat=state.categories[0].id;
